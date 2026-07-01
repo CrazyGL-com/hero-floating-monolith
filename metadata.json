@@ -1,0 +1,344 @@
+{
+	"name": "Floating Monolith",
+	"slug": "floating-monolith",
+	"version": 1,
+	"description": "A glossy obsidian monolith floats on screen, rotating slowly, sampling a procedural HDRI for genuine mirror reflections. Emissive light strips travel down its faces in a hypnotic loop.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"raymarching",
+		"monolith",
+		"glossy",
+		"pbr",
+		"hdri",
+		"emissive",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"poster": "/images/heroes/floating-monolith.png",
+	"install": {
+		"package": "@crazygl/hero-floating-monolith"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsTransparency": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Obsidian.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "A monolith of polished volcanic glass, lit by a studio you can almost see in its surface.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Real reflections</h2><p>Procedural HDRI sampled per pixel.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Light streaks</h2><p>Travelling emissive bands wrap each face.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Obsidian.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Layout",
+				"fields": [
+					{
+						"id": "layout",
+						"label": "Layout",
+						"type": "select",
+						"default": "content-left",
+						"description": "Where the monolith sits relative to the heading.",
+						"options": [
+							{
+								"label": "Centred (text overlay)",
+								"value": "centered"
+							},
+							{
+								"label": "Monolith right, content left",
+								"value": "content-left"
+							},
+							{
+								"label": "Monolith left, content right",
+								"value": "content-right"
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": "Material",
+				"fields": [
+					{
+						"id": "tint",
+						"label": "Tint",
+						"type": "color",
+						"default": "#dbe6ff",
+						"description": "F0 \u2014 what colour the mirror reflection takes."
+					},
+					{
+						"id": "metallic",
+						"label": "Metallic",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 1,
+						"step": 0.01,
+						"description": "1 = pure mirror, 0 = matte tinted."
+					},
+					{
+						"id": "roughness",
+						"label": "Roughness",
+						"type": "slider",
+						"default": 0.08,
+						"min": 0,
+						"max": 0.6,
+						"step": 0.01,
+						"description": "Slight surface roughness softens the reflection."
+					},
+					{
+						"id": "fresnelStrength",
+						"label": "Fresnel",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 2,
+						"step": 0.05
+					},
+					{
+						"id": "rimColor",
+						"label": "Rim colour",
+						"type": "color",
+						"default": "#a26cff"
+					}
+				]
+			},
+			{
+				"label": "Light strips",
+				"fields": [
+					{
+						"id": "stripColor",
+						"label": "Strip colour",
+						"type": "color",
+						"default": "#5cf2ff"
+					},
+					{
+						"id": "stripIntensity",
+						"label": "Strip intensity",
+						"type": "slider",
+						"default": 1.4,
+						"min": 0,
+						"max": 4,
+						"step": 0.05
+					},
+					{
+						"id": "stripCount",
+						"label": "Strip count",
+						"type": "slider",
+						"default": 3,
+						"min": 0,
+						"max": 12,
+						"step": 1
+					},
+					{
+						"id": "stripSpeed",
+						"label": "Strip speed",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 3,
+						"step": 0.05
+					}
+				]
+			},
+			{
+				"label": "Shape",
+				"fields": [
+					{
+						"id": "boxHeight",
+						"label": "Height",
+						"type": "slider",
+						"default": 1.6,
+						"min": 0.6,
+						"max": 2.6,
+						"step": 0.05
+					},
+					{
+						"id": "boxWidth",
+						"label": "Width",
+						"type": "slider",
+						"default": 0.55,
+						"min": 0.2,
+						"max": 1.4,
+						"step": 0.05
+					},
+					{
+						"id": "boxDepth",
+						"label": "Depth",
+						"type": "slider",
+						"default": 0.32,
+						"min": 0.1,
+						"max": 1.0,
+						"step": 0.05
+					},
+					{
+						"id": "cornerRound",
+						"label": "Corner round",
+						"type": "slider",
+						"default": 0.04,
+						"min": 0,
+						"max": 0.2,
+						"step": 0.005,
+						"description": "Slightly rounded edges so corners catch light cleanly."
+					},
+					{
+						"id": "rotateSpeed",
+						"label": "Rotation speed",
+						"type": "slider",
+						"default": 0.18,
+						"min": 0,
+						"max": 1,
+						"step": 0.01
+					},
+					{
+						"id": "pointerTilt",
+						"label": "Pointer tilt",
+						"type": "slider",
+						"default": 0.3,
+						"min": 0,
+						"max": 1.2,
+						"step": 0.05
+					}
+				]
+			},
+			{
+				"label": "Background",
+				"fields": [
+					{
+						"id": "transparent",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false,
+						"description": "Drop the sky gradient so the slab composites over the page bg."
+					},
+					{
+						"id": "bgTopColor",
+						"label": "BG top",
+						"type": "color",
+						"default": "#0c0a18",
+						"showWhen": {
+							"transparent": false
+						}
+					},
+					{
+						"id": "bgBottomColor",
+						"label": "BG bottom",
+						"type": "color",
+						"default": "#020208",
+						"showWhen": {
+							"transparent": false
+						}
+					},
+					{
+						"id": "envSunColor",
+						"label": "Studio key colour",
+						"type": "color",
+						"default": "#fff1d6"
+					},
+					{
+						"id": "envFillColor",
+						"label": "Studio fill colour",
+						"type": "color",
+						"default": "#a26cff"
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}
